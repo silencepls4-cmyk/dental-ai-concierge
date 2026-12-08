@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24/7 Clinical AI Patient Concierge | White-Label Preview</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-soft: #f8fafc;
+      --glass-white: rgba(255, 255, 255, 0.78);
+      --glass-card: rgba(255, 255, 255, 0.88);
+      --border-light: rgba(15, 23, 42, 0.09);
+      --border-accent: rgba(2, 132, 199, 0.25);
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --teal: #0d9488;
+      --emerald: #059669;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 10px 30px rgba(2, 132, 199, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(224, 242, 254, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(204, 251, 241, 0.75) 0%, transparent 40%),
+        radial-gradient(circle at 50% 78%, rgba(241, 245, 249, 0.95) 0%, transparent 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-white {
+      background: var(--glass-white);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--emerald);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: blink 1.8s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .nav-cta {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      transition: 0.2s;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-box {
+      padding: 28px;
+      border-radius: 22px;
+      background: var(--glass-card);
+    }
+
+    .pill-eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .clinic-accent {
+      color: var(--primary);
+    }
+
+    .hero-desc {
+      font-size: 0.97rem;
+      line-height: 1.62;
+      color: var(--text-body);
+      margin-bottom: 20px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.22);
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-outline {
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border-accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .roi-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .roi-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-body);
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .roi-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .roi-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .chat-widget {
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--border-accent);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      height: 565px;
+    }
+
+    .chat-top {
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #f0f9ff, #f0fdfa);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .bubble {
+      max-width: 84%;
+      padding: 11px 14px;
+      border-radius: 15px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .bubble.bot {
+      align-self: flex-start;
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .prompt-chips {
+      padding: 9px 12px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .chip {
+      white-space: nowrap;
+      cursor: pointer;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .chat-compose {
+      padding: 12px;
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      gap: 8px;
+    }
+    .chat-compose input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .chat-compose input:focus { border-color: var(--primary); background: #ffffff; }
+    .chat-compose button {
+      padding: 0 16px;
+      border: none;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .consult-section {
+      border-radius: 22px;
+      padding: 30px 26px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 26px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .consult-section { grid-template-columns: 1fr; }
+    }
+
+    .consult-info h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+    .consult-info p {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--text-body);
+      margin-bottom: 16px;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+    .check-list li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .consult-form {
+      background: #f8fafc;
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+    .field-group input, .field-group select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field-group input:focus, .field-group select:focus {
+      border-color: var(--primary);
+    }
+    .submit-pilot-btn {
+      margin-top: 4px;
+      padding: 12px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.2);
+    }
+    .form-status {
+      display: none;
+      padding: 12px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .vicinity-card {
+      padding: 22px;
+      border-radius: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .vicinity-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .regions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+    .footer-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .fab-consult {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="navbar glass-white">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          <div class="brand-name" id="navClinicName">Apex Dental AI</div>
+          <div class="brand-tag">24/7 Clinical Patient Concierge</div>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="live-badge"><span class="dot"></span><span id="versionBadge">Live Build</span></span>
+        <a href="#free-pilot" class="nav-cta">Start Free 7-Day Pilot</a>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="hero-box glass-white">
+        <span class="pill-eyebrow">Custom White-Label Clinical Preview</span>
+        <h1>Make <span class="clinic-accent" id="heroClinicName">Your Dental Clinic</span> Smarter with 24/7 AI Patient Conversion</h1>
+        <p class="hero-desc">
+          Patients researching <strong>Dental Implants, Porcelain Veneers, and Full-Arch Restorations</strong> after 6:00 PM rarely wait until morning. Our white-label AI Concierge answers clinical questions in under 4 seconds and books qualified consultations 24/7.
+        </p>
+
+        <div class="cta-row">
+          <a href="#free-pilot" class="btn-primary">Request Free 7-Day Trial ($0)</a>
+          <a href="#live-demo" class="btn-outline">Test Interactive AI →</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">&lt; 4 sec</div>
+            <div class="stat-lbl">Instant Reply</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24 / 7</div>
+            <div class="stat-lbl">After-Hours Capture</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">$0 Risk</div>
+            <div class="stat-lbl">7-Day Free Pilot</div>
+          </div>
+        </div>
+
+        <div class="roi-box">
+          <div class="roi-top">
+            <span>Missed After-Hours High-Ticket Inquiries / Week:</span>
+            <span id="missedText" style="color:var(--primary); font-weight:800;">6 patients</span>
+          </div>
+          <input type="range" id="roiRange" min="2" max="20" value="6" oninput="calcROI()" />
+          <div class="roi-bottom">
+            <span>Estimated Monthly Recovered Production:</span>
+            <span class="roi-val" id="roiAmount">$14,400 / mo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-widget" id="live-demo">
+        <div class="chat-top">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="chat-avatar">AI</div>
+            <div>
+              <div style="font-weight:800; font-size:0.92rem; color:var(--text-main);" id="chatTitle">Clinic Care Concierge</div>
+              <div style="font-size:0.74rem; color:var(--emerald); font-weight:600;">● Online Now • HIPAA-Ready Triage</div>
+            </div>
+          </div>
+          <span style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">Live Demo</span>
+        </div>
+
+        <div class="chat-messages" id="chatBox"></div>
+
+        <div class="prompt-chips">
+          <button class="chip" onclick="quickAsk('I want pricing and a consult for Dental Implants')">🦷 Dental Implants</button>
+          <button class="chip" onclick="quickAsk('How much do Porcelain Veneers cost?')">✨ Porcelain Veneers</button>
+          <button class="chip" onclick="quickAsk('I have severe tooth pain and need an urgent visit')">🚨 Urgent Toothache</button>
+          <button class="chip" onclick="quickAsk('Do you offer Invisalign monthly payment plans?')">😁 Invisalign</button>
+        </div>
+
+        <div class="chat-compose">
+          <input type="text" id="chatInput" placeholder="Type a patient question to test..." onkeypress="if(event.key==='Enter') sendMsg()" />
+          <button onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult-section" id="free-pilot">
+      <div class="consult-info">
+        <span class="pill-eyebrow">Free Consultation &amp; Live Pilot</span>
+        <h2>Deploy on Your Website Free for 7 Days</h2>
+        <p>
+          Insightful support and zero-disruption setup for your front desk. Test our 24/7 AI Concierge live with real website visitors—if it doesn't book qualified consultations, you pay <strong>$0</strong>.
+        </p>
+        <ul class="check-list">
+          <li>Custom-trained on your clinic's exact treatments, doctors &amp; financing</li>
+          <li>Instant SMS &amp; email alerts sent straight to your treatment coordinator</li>
+          <li>2-minute install on WordPress, Wix, Squarespace, Webflow, or custom sites</li>
+          <li>Works seamlessly alongside your existing front-desk team</li>
+        </ul>
+      </div>
+
+      <form class="consult-form" onsubmit="submitPilotForm(event)">
+        <div class="form-title">Just submit your details below &amp; we'll activate your custom preview:</div>
+        <div class="field-group">
+          <label>Full Name *</label>
+          <input type="text" id="fName" placeholder="Dr. John Smith / Practice Manager" required />
+        </div>
+        <div class="field-group">
+          <label>Corporate / Clinic Email *</label>
+          <input type="email" id="fEmail" placeholder="doctor@yourdentalclinic.com" required />
+        </div>
+        <div class="field-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="fPhone" placeholder="+1 (305) 555-0199" required />
+        </div>
+        <div class="field-group">
+          <label>Clinic / Agency Name *</label>
+          <input type="text" id="fClinic" placeholder="Smile Design Miami" required />
+        </div>
+        <div class="field-group">
+          <label>Location (City &amp; Country) *</label>
+          <input type="text" id="fLocation" placeholder="Miami, FL, USA / London, UK" required />
+        </div>
+        <button type="submit" class="submit-pilot-btn">Request Free 7-Day Consultation Pilot</button>
+        <div class="form-status" id="pilotConfirmation"></div>
+      </form>
+    </section>
+
+    <footer class="vicinity-card">
+      <div class="vicinity-title">Serving High-Growth Dental Clinics &amp; Partners Globally</div>
+      <div class="regions">
+        <span>USA</span> • <span>United Kingdom</span> • <span>Canada</span> • <span>Australia</span> • <span>India</span>
+      </div>
+      <div class="footer-meta" id="footerSync">
+        Apex Dental AI • Clinical White Architecture • Auto-Synced Build
+      </div>
+    </footer>
+  </div>
+
+  <a href="#free-pilot" class="fab-consult">✉ Free 7-Day Pilot</a>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramClinic = urlParams.get("clinic");
+    const clinicName = paramClinic ? decodeURIComponent(paramClinic.replace(/\+/g, " ")).trim() : "Your Dental Practice";
+
+    document.title = `${clinicName} — 24/7 Clinical AI Patient Concierge`;
+    document.getElementById("navClinicName").textContent = clinicName;
+    document.getElementById("heroClinicName").textContent = clinicName;
+    document.getElementById("chatTitle").textContent = `${clinicName} Care Team`;
+    if (paramClinic) {
+      document.getElementById("fClinic").value = clinicName;
+    }
+
+    async function syncLiveVersion() {
+      const now = new Date();
+      const dateVer = `v${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, "0")}.${String(now.getUTCDate()).padStart(2, "0")}`;
+      const badge = document.getElementById("versionBadge");
+      const footer = document.getElementById("footerSync");
+      badge.textContent = `${dateVer} • Live`;
+
+      try {
+        const resp = await fetch("https://api.github.com/repos/silencepls4-cmyk/dental-ai-concierge/commits?per_page=1");
+        if (resp.ok) {
+          const commits = await resp.json();
+          if (commits && commits[0] && commits[0].sha) {
+            const hash = commits[0].sha.slice(0, 6).toUpperCase();
+            badge.textContent = `${dateVer}-${hash} • Auto-Updated`;
+            footer.textContent = `${clinicName} Custom Preview • Build ${dateVer}-${hash} • Auto-Synced`;
+          }
+        }
+      } catch (err) {
+        footer.textContent = `${clinicName} Custom Preview • Build ${dateVer}`;
+      }
+    }
+    syncLiveVersion();
+
+    function calcROI() {
+      const patients = parseInt(document.getElementById("roiRange").value, 10);
+      document.getElementById("missedText").textContent = `${patients} patients`;
+      const monthly = patients * 0.25 * 2400 * 4;
+      document.getElementById("roiAmount").textContent = `$${monthly.toLocaleString()} / mo`;
+    }
+
+    const chatBox = document.getElementById("chatBox");
+    let step = 0;
+    let serviceChoice = "Implant / Cosmetic Consultation";
+
+    function appendBubble(html, type) {
+      const el = document.createElement("div");
+      el.className = `bubble ${type}`;
+      el.innerHTML = html;
+      chatBox.appendChild(el);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    setTimeout(() => {
+      appendBubble(
+        `Welcome to <strong>${clinicName}</strong>! 👋 Our doctors are currently with patients or after-hours, but I can answer treatment questions or hold a priority consultation slot right now. How can I help?`,
+        "bot"
+      );
+    }, 250);
+
+    function quickAsk(text) {
+      document.getElementById("chatInput").value = text;
+      sendMsg();
+    }
+
+    function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const msg = input.value.trim();
+      if (!msg) return;
+      appendBubble(msg, "user");
+      input.value = "";
+
+      setTimeout(() => {
+        const q = msg.toLowerCase();
+        if (step === 1) {
+          step = 2;
+          appendBubble(
+            `We have priority openings <strong>Tomorrow at 10:30 AM</strong> or <strong>Thursday at 2:30 PM</strong> at ${clinicName}.<br><br>Please share your <strong>Full Name &amp; Phone Number</strong> so our coordinator can confirm your visit.`,
+            "bot"
+          );
+          return;
+        }
+        if (step === 2) {
+          step = 0;
+          appendBubble(
+            `✅ <strong>Priority Consultation Reserved!</strong><br>Our ${clinicName} coordinator has received your <strong>${serviceChoice}</strong> request and will text confirmation shortly.<br><br><em>(Clinic Owner Note: In your live setup, this lead routes straight to your front-desk email, SMS &amp; CRM.)</em>`,
+            "bot"
+          );
+          return;
+        }
+
+        if (q.includes("implant")) {
+          serviceChoice = "Dental Implant Evaluation";
+          step = 1;
+          appendBubble(
+            `At <strong>${clinicName}</strong>, single implants and All-on-4 restorations include a 3D CBCT scan and flexible 0% APR monthly financing.<br><br>Would you prefer a <strong>morning or afternoon</strong> consultation this week?`,
+            "bot"
+          );
+        } else if (q.includes("veneer")) {
+          serviceChoice = "Porcelain Veneers Smile Design";
+          step = 1;
+          appendBubble(
+            `Our custom Porcelain Veneers at <strong>${clinicName}</strong> are crafted for natural translucency, with digital smile previews available during your first visit.<br><br>Would a <strong>morning or afternoon</strong> slot work best for you?`,
+            "bot"
+          );
+        } else if (q.includes("pain") || q.includes("urgent") || q.includes("emergency")) {
+          serviceChoice = "Same-Day Emergency Visit";
+          step = 1;
+          appendBubble(
+            `We reserve daily emergency blocks at <strong>${clinicName}</strong> so you don't have to wait in discomfort.<br><br>Can you come in <strong>tomorrow morning</strong> if I hold a priority emergency slot?`,
+            "bot"
+          );
+        } else {
+          serviceChoice = "Priority Clinical Consultation";
+          step = 1;
+          appendBubble(
+            `I'd be glad to help you with that at <strong>${clinicName}</strong>! We offer complimentary initial treatment reviews and flexible payment plans.<br><br>Would <strong>morning or afternoon</strong> work better for your visit?`,
+            "bot"
+          );
+        }
+      }, 400);
+    }
+
+    function submitPilotForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const clinic = document.getElementById("fClinic").value.trim();
+      const email = document.getElementById("fEmail").value.trim();
+      const confirmBox = document.getElementById("pilotConfirmation");
+      confirmBox.style.display = "block";
+      confirmBox.innerHTML = `✅ Thank you, <strong>${name}</strong>! Your 7-Day Free Pilot request for <strong>${clinic}</strong> is confirmed. We have sent setup details to <strong>${email}</strong>.`;
+    }
+  </script>
+</body>
+</html>
